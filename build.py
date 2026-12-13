@@ -46,6 +46,7 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <p>He earned a Bachelor of Science and went on to graduate study in Mass Communication at Allama Iqbal Open University (2003\u20132005). [CONFIRM exact credentials against documents]</p>
 <h2>A life of public service</h2>
 <p>From 1999 to 2010, Shaheen served ten years in Pakistan\u2019s military, where his work included data centers and networking.</p>
+<p>From 2004 to 2005, he spent a year in Sierra Leone as part of a United Nations mission, where he witnessed firsthand the suffering of people living through the aftermath of war. That year stayed with him.</p>
 <p>After leaving the military, he worked as a real estate agent in DHA Lahore for five years, from 2011 to 2015.</p>
 <p>In December 2015, voters elected Shaheen chairman of his union council in Gujrat district, a local government seat he held until June 2019, when he moved to the United States. He also served on the District Council from 2015 to 2018.</p>
 <p>In October 2018, the Local Councils Association of the Punjab elected him its Information Secretary.</p>
@@ -67,7 +68,7 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <figure class="portrait"><img src="assets/shaheen-mass-dems.jpg" width="1196" height="897" alt="Shaheen Arif with the Chair of the Massachusetts Democratic Party at a Mass Dems event" loading="lazy"><figcaption>Shaheen with Steve Kerrigan, Chair of the Massachusetts Democratic Party. [CONFIRM written permission to publish before launch]</figcaption></figure>
 <h2>At a glance</h2>
 <h3>Public service</h3>
-<ul class="list"><li>Pakistan military, ten years (1999\u20132010)</li><li>Real estate agent, DHA Lahore (2011\u20132015)</li><li>Union Council Chairman, Gujrat district, Punjab (December 2015 \u2013 June 2019)</li><li>District Council member (2015\u20132018)</li><li>Information Secretary, Local Councils Association of the Punjab (elected October 2018)</li><li>Hopkinton committee applicant (2026) [CONFIRM]</li></ul>
+<ul class="list"><li>Pakistan military, ten years (1999\u20132010)</li><li>United Nations mission, Sierra Leone (2004\u20132005)</li><li>Real estate agent, DHA Lahore (2011\u20132015)</li><li>Union Council Chairman, Gujrat district, Punjab (December 2015 \u2013 June 2019)</li><li>District Council member (2015\u20132018)</li><li>Information Secretary, Local Councils Association of the Punjab (elected October 2018)</li><li>Hopkinton committee applicant (2026) [CONFIRM]</li></ul>
 <h3>Professional</h3>
 <ul class="list"><li>Mass General Brigham: system designer, AI transformation</li><li>Dell Technologies, Senior Principal Software Engineer [CONFIRM]</li><li>Academy Mortgage Corporation, ServiceNow Developer/Administrator [CONFIRM]</li><li>TechWise Digital, Project Manager [CONFIRM]</li><li>PMP and ServiceNow certifications [CONFIRM]</li></ul>
 <h3>Community</h3>
