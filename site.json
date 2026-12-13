@@ -1,0 +1,30 @@
+{
+  "stage": 1,
+  "party_route": "TBD",
+  "donation_url": "",
+  "committee_name": "",
+  "languages": ["en"],
+  "site_url": "https://shaheenarif.com",
+  "site_email": "[CONFIRM SITE EMAIL]",
+  "contact_form_endpoint": "",
+  "newsletter_form_endpoint": "",
+  "volunteer_form_endpoint": "",
+  "sign_form_endpoint": "",
+  "rsvp_form_endpoint": "",
+  "survey_form_endpoint": "",
+  "turnstile_site_key": "",
+  "cloudflare_analytics_token": "",
+  "signature_count": 0,
+  "signature_target": 250,
+  "election_outcome": "pending",
+  "modules": {
+    "multilingual": false,
+    "survey": false,
+    "bill_explainers": false,
+    "newsletter_archive": false,
+    "business_spotlight": false,
+    "gallery": false,
+    "town_pages": false,
+    "ask_shaheen": false
+  }
+}

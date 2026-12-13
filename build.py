@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Generate stage-gated static pages. Python standard library only."""
+import json, html, shutil, re
+from pathlib import Path
+from datetime import datetime, timezone
+from urllib.parse import urlparse
+from xml.sax.saxutils import escape as xml
+ROOT=Path(__file__).resolve().parent
+C=json.loads((ROOT/'config/site.json').read_text())
+STAGE=int(C['stage']); assert 1<=STAGE<=5
+assert C['party_route'] in ('TBD','democrat','republican','unenrolled')
+if STAGE>=2:
+    assert C['committee_name'].strip() and C['donation_url'].startswith('https://'), 'Stage 2+ requires committee_name and HTTPS donation_url'
+if STAGE>=3: assert C['party_route']!='TBD', 'Set party_route before Stage 3'
+D=ROOT/'dist'
+if D.exists(): shutil.rmtree(D)
+D.mkdir()
+shutil.copytree(ROOT/'assets',D/'assets')
+E=lambda s:html.escape(str(s),quote=True)
+OFFICIAL={'rmv':'https://www.mass.gov/orgs/massachusetts-registry-of-motor-vehicles','211':'https://mass211.org/','legislature':'https://malegislature.gov/','state':'https://www.sec.state.ma.us/','hopkinton':'https://www.hopkintonma.gov/','holliston':'https://www.townofholliston.us/','sherborn':'https://www.sherbornma.org/','millis':'https://www.millisma.gov/'}
+def a(url,label,external=True):
+    return f'<a href="{E(url)}"'+(' target="_blank" rel="noopener noreferrer"' if external else '')+f'>{E(label)}</a>'
+def local(slug,label):return a(slug+'.html',label,False)
+def fields(items):
+    s=''
+    for name,label,typ,helptext in items:
+        fid='field-'+name
+        if typ=='town': ctrl=f'<select id="{fid}" name="{name}" required><option value="">Choose your town</option>'+''.join(f'<option>{E(x)}</option>' for x in ['Hopkinton','Holliston','Sherborn','Millis','Other'])+'</select>'
+        elif typ=='interests':ctrl=f'<select id="{fid}" name="{name}" required><option value="">Choose an interest</option>'+''.join(f'<option>{E(x)}</option>' for x in ['Door-knocking','Phone calls','Events','Lawn sign','Host a coffee'])+'</select>'
+        elif typ=='message':ctrl=f'<textarea id="{fid}" name="{name}" required aria-describedby="help-{name}"></textarea>'
+        else:ctrl=f'<input id="{fid}" name="{name}" type="{typ}" required aria-describedby="help-{name}">'
+        s+=f'<label for="{fid}">{E(label)}</label>{ctrl}<small id="help-{name}">{E(helptext)}</small>'
+    return s
+def form(endpoint,items,button='Send',privacy='Used only to reply to you. Never sold or shared.'):
+    configured=bool(C.get(endpoint))
+    status='This form is not accepting submissions yet. [CONFIRM FORM ENDPOINT]' if not configured else ''
+    return f'<div class="form-panel"><form data-endpoint="{E(C.get(endpoint,""))}"><div class="honeypot" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>{fields(items)}<p class="help">{E(privacy)}</p><button type="submit"'+(' disabled' if not configured else '')+f'>{E(button)}</button><p class="form-status" role="status" aria-live="polite">{E(status)}</p></form></div>'
+NAME=('name','Name','text','How should we address you?'); EMAIL=('email','Email','email','Where can we reply?'); TOWN=('town','Town','town','Select your town, or Other.'); MSG=('message','Message','message','Please avoid sharing sensitive personal information.'); PHONE=('phone','Phone','tel','Only if you want to be contacted by phone.'); ADDRESS=('address','Address','text','Private request details. Never displayed publicly.')
+P={}
+def page(slug,title,description,body,stage=1):P[slug]=(title,description,body,stage)
+page('index','Home','Shaheen Arif, Hopkinton neighbor and problem solver.',f'''<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">Hopkinton · MetroWest</p><h1>Shaheen Arif — Hopkinton neighbor, problem solver</h1><p>Learning, listening, and sharing practical resources on local and state issues.</p>{local('about','Get to know Shaheen')}</div><div class="photo-placeholder" role="img" aria-label="Photo needed: real photograph of Shaheen in Hopkinton">[PHOTO NEEDED] Real photo of Shaheen in Hopkinton</div></div></section><section class="section wrap"><h2>Issues worth understanding</h2><div class="cards"><article class="card"><h3>Respectful RMV service</h3><p>Fair, accessible service and interpreter access at the Milford RMV.</p>{local('issues','Read about the issue')}</article><article class="card"><h3>Local issue two</h3><p>[CONFIRM issue 2]</p>{local('issues','Read about the issue')}</article><article class="card"><h3>Local issue three</h3><p>[CONFIRM issue 3]</p>{local('issues','Read about the issue')}</article></div></section><section class="section wrap"><h2>Stay in touch</h2><p>About one email a month on Hopkinton and MetroWest issues. Unsubscribe anytime.</p>{form('newsletter_form_endpoint',[EMAIL],'Sign up','Local updates only. Unsubscribe anytime.')}</section>''')
+page('about','About Shaheen','Background and community involvement of Shaheen Arif.','''<h1>About Shaheen</h1><p>Shaheen Arif is a Hopkinton resident. Married, household of five. [CONFIRM wording]</p><p>Shaheen works as an AI implementer in health care technology and has 25 years of experience in IT. [CONFIRM details and whether to name employer]</p><p>Earlier public service: elected union council chairman in Pakistan, 2015–2019. [CONFIRM wording and documentation]</p><h2>Education</h2><p>[CONFIRM exact credentials against documents]</p><h2>Hopkinton involvement</h2><p>Applications to the Appropriation, Capital Improvement and Elmwood Reuse committees. [CONFIRM exact committee names and application status; update only upon appointment]</p><h2>Why I serve</h2><p>[CONFIRM: Shaheen to write this paragraph]</p><p>[PHOTO NEEDED] Real portrait with permission.</p>''')
+page('issues','Issues','Local and state issues Shaheen is learning about.','''<h1>Issues</h1><article><h2>Fair, respectful service at the Milford RMV</h2><h3>The problem</h3><p>Access to respectful service and language interpretation can matter when residents need help with state services. [CONFIRM specific experience and claims]</p><h3>What Shaheen is doing</h3><p>[CONFIRM specific documented actions]</p><h3>Official sources</h3><p>'''+a(OFFICIAL['rmv'],'Massachusetts RMV')+'''</p></article><hr class="divider"><article><h2>Issue 2 [CONFIRM]</h2><p><strong>Problem:</strong> [CONFIRM]</p><p><strong>What Shaheen is doing:</strong> [CONFIRM]</p><p><strong>Official sources:</strong> [CONFIRM]</p></article><hr class="divider"><article><h2>Issue 3 [CONFIRM]</h2><p><strong>Problem:</strong> [CONFIRM]</p><p><strong>What Shaheen is doing:</strong> [CONFIRM]</p><p><strong>Official sources:</strong> [CONFIRM]</p></article>''')
+page('help','Community help desk','Official resources for navigating Massachusetts agencies.','<h1>Community help desk</h1><p class="callout">Shaheen is not a state official. This page points you to the right office.</p><h2>Stuck with a state agency? Here’s who to contact.</h2><ul class="list"><li>'+a(OFFICIAL['rmv'],'Massachusetts RMV')+'</li><li>'+a(OFFICIAL['211'],'Massachusetts 211')+'</li><li>'+a(OFFICIAL['legislature'],'Find your State Representative through the Massachusetts Legislature')+'</li><li>'+a(OFFICIAL['hopkinton'],'Hopkinton Town Hall')+'</li><li>'+a(OFFICIAL['holliston'],'Holliston Town Hall')+'</li><li>'+a(OFFICIAL['sherborn'],'Sherborn Town Hall')+'</li><li>'+a(OFFICIAL['millis'],'Millis Town Hall')+'</li></ul><p>For emergencies, contact the appropriate emergency service, not this website.</p>')
+page('contact','Contact','Send Shaheen a message about local issues.','<h1>Contact</h1><p>Share a question or local concern. Please do not include sensitive personal records.</p>'+form('contact_form_endpoint',[NAME,EMAIL,TOWN,MSG]))
+notes=json.loads((ROOT/'content/notes.json').read_text())
+notes_html='<h1>Notes</h1><p>Short notes on town meetings, state bills and local news.</p><p>'+a('feed.xml','Subscribe via RSS',False)+'</p>'
+for n in notes:
+    notes_html+=f'<article class="card"><h2>{E(n["title"])}</h2><p class="muted">{E(n["date"])} · {E(n["town"])}</p><p>{E(n["body"])}</p></article><br>'
+if not notes:notes_html+='<p>No posts published yet. [CONFIRM first post]</p>'
+page('notes','Notes','Shaheen’s notes on MetroWest civic life.',notes_html)
+if STAGE>=2:
+    page('donate','Contribute','Official contribution portal and contribution information.','<h1>Contribute</h1><p>Contributions are processed by an external provider.</p><p>'+a(C['donation_url'],'Open contribution portal')+'</p><p class="callout">$1,000 per person per calendar year. No contributions from corporations, LLCs or partnerships. Massachusetts law requires us to ask your occupation and employer for gifts of $200 or more. [CONFIRM current OCPF rules before publication]</p>',2)
+    page('involved','Get involved','Ways to participate and share your interests.','<h1>Get involved</h1>'+form('volunteer_form_endpoint',[NAME,EMAIL,PHONE,TOWN,('interests','Interests','interests','Choose the activity that interests you most.')],'Submit interest','Contact details remain private and are used for follow-up.')+'<h2>Request a lawn sign</h2>'+form('sign_form_endpoint',[NAME,EMAIL,TOWN,ADDRESS],'Request sign','Addresses are collected privately and never published.'),2)
+    events=json.loads((ROOT/'content/events.json').read_text()); body='<h1>Events</h1>'
+    for i,ev in enumerate(events):
+        body+=f'<article class="card"><h2>{E(ev["title"])}</h2><p>{E(ev["date"])} · {E(ev["town"])}</p><p>{a(ev["map_url"],"Map and address")}</p><p>Accessibility: {E(ev.get("accessibility","[CONFIRM]"))}</p><p>{a("event-"+str(i)+".ics","Add to calendar",False)}</p></article><br>'
+        dt=datetime.fromisoformat(ev['date'].replace('Z','+00:00')).astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+        ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Shaheen Arif//Events//EN\r\nBEGIN:VEVENT\r\nUID:event-'+str(i)+'@shaheenarif.com\r\nDTSTAMP:'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'\r\nDTSTART:'+dt+'\r\nSUMMARY:'+ev['title'].replace(',','\\,')+'\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'
+        (D/f'event-{i}.ics').write_text(ics)
+    if not events:body+='<p>Events will appear here when details are confirmed.</p>'
+    body+='<h2>RSVP</h2>'+form('rsvp_form_endpoint',[NAME,EMAIL,TOWN,('event','Event name','text','Enter the event you plan to attend.')],'RSVP','Used only for event coordination.')
+    page('events','Events','Upcoming community events and RSVP information.',body,2)
+    endorsements=json.loads((ROOT/'content/endorsements.json').read_text())
+    if endorsements:page('endorsements','Endorsements','Published endorsements with permission.','<h1>Endorsements</h1>'+''.join(f'<p>{E(x["name"])} · {E(x["role"])} · {E(x["town"])}</p>' for x in endorsements),2)
+    page('press','Press','Press resources and contact information.','<h1>Press</h1><h2>Short bio</h2><p>Shaheen Arif is a Hopkinton resident working in health care technology. [CONFIRM wording]</p><h2>Long bio</h2><p>[CONFIRM approved long bio]</p><h2>Photos</h2><p>[PHOTO NEEDED] High-resolution real portraits with download permission.</p><h2>Press contact</h2><p>[CONFIRM SITE EMAIL]</p><h2>Coverage</h2><p>[CONFIRM coverage links]</p>',2)
+    page('priorities','Priorities','Issue priorities and proposed actions.','<h1>Priorities</h1><h2>Fair and respectful state services</h2><p>What I’ll do in the State House: [CONFIRM proposed actions]</p><h2>Issue 2 [CONFIRM]</h2><p>What I’ll do in the State House: [CONFIRM]</p><h2>Issue 3 [CONFIRM]</h2><p>What I’ll do in the State House: [CONFIRM]</p>',2)
+if STAGE>=3:
+    route=C['party_route']; eligibility='Registered voters in the district.' if route=='unenrolled' else f'Registered voters in the district who are {route} or unenrolled. [VERIFY WITH OFFICIAL ELECTIONS OFFICE]'
+    page('nomination','Nomination papers','Information about signing nomination papers.','<h1>Nomination papers</h1><p><strong>Who can sign:</strong> '+E(eligibility)+'</p><p>Sign with your name and address exactly as you are registered to vote. Please don’t sign for anyone else.</p><p>'+a(OFFICIAL['state'],'Check voter registration at the Secretary of the Commonwealth')+'</p><h2>Signing opportunities</h2><p>'+local('events','See upcoming events')+'</p><h2>Signature progress</h2><progress max="'+E(C['signature_target'])+'" value="'+E(C['signature_count'])+'"></progress><p>'+E(C['signature_count'])+' of '+E(C['signature_target'])+' target signatures, manually updated.</p>',3)
+    page('voter-info','Voter information','Official Massachusetts voter information resources.','<h1>Voter information</h1><p>For registration, registration status, voting by mail, early voting and official dates, use the '+a(OFFICIAL['state'],'Massachusetts Secretary of the Commonwealth elections resources')+'.</p><p>For local polling locations and procedures, contact your town clerk through the '+a(OFFICIAL['hopkinton'],'Hopkinton')+', '+a(OFFICIAL['holliston'],'Holliston')+', '+a(OFFICIAL['sherborn'],'Sherborn')+' or '+a(OFFICIAL['millis'],'Millis')+' municipal website.</p>',3)
+    if route in ('democrat','republican'):page('primary','Primary','Primary election resources.','<h1>Primary</h1><p>Party route: '+E(route.title())+'</p><p>Official registration and election details: '+a(OFFICIAL['state'],'Secretary of the Commonwealth')+'</p>',3)
+    page('debates','Debates and forums','Public debates and community forums.','<h1>Debates and forums</h1><p>[CONFIRM event dates, official links and recordings]</p>',3)
+    page('record','Setting the record straight','Factual corrections with supporting sources.','<h1>Setting the record straight</h1><p>Corrections will be factual, sourced and respectful.</p><p>[CONFIRM corrections and primary sources]</p>',3)
+if STAGE>=4:
+    page('vote-plan','Make a plan to vote','Official resources and printable voting checklist.','<h1>Make a plan to vote</h1><p>Find official early voting, mail-in voting and polling place information: '+a(OFFICIAL['state'],'Massachusetts elections website')+'</p><h2>Printable checklist</h2><ul><li>Check registration status.</li><li>Find your official polling location.</li><li>Review available voting methods.</li><li>Check official dates and requirements.</li><li>Make a transportation and accessibility plan if needed.</li></ul><button type="button" onclick="window.print()">Print checklist</button>',4)
+    page('shifts','Final-weekend shifts','Sign up for available shifts.','<h1>Final-weekend and Election Day shifts</h1><p>[CONFIRM shift schedule]</p>'+form('volunteer_form_endpoint',[NAME,EMAIL,PHONE,TOWN,('message','Availability','message','Enter preferred day and time.')],'Submit availability','Used only for shift coordination.'),4)
+    page('videos','Videos','Captioned community video clips.','<h1>Videos</h1><p>[CONFIRM captioned YouTube video links before publishing]</p>',4)
+    page('election-night','Election night','Thank you and official election results.','<h1>Thank you</h1><p>Thank you for taking part in your community.</p><p>For official results, visit '+a(OFFICIAL['state'],'the Secretary of the Commonwealth')+'.</p>',4)
+if STAGE>=5:
+    outcome=C['election_outcome']; assert outcome in ('pending','elected','not_elected')
+    text='Thank you for being part of this effort.'
+    if outcome=='elected':text+=' Official constituent services will be provided through a separate official channel, not this website.'
+    if outcome=='not_elected':text+=' This site will continue as a civic information resource.'
+    page('thank-you','Thank you','A note of thanks from Shaheen.',f'<h1>Thank you</h1><p>{E(text)}</p>',5)
+MODULES={'survey':('Community survey','What is the number one issue in your town?'), 'bill_explainers':('State bill explainers','Plain-language explainers with official bill sources.'),'newsletter_archive':('Newsletter archive','Previous local updates.'),'business_spotlight':('Main Street spotlight','Local business profiles published with written consent.'),'gallery':('Community photo gallery','Real community photos with permission.'),'town_pages':('Town pages','Local resources by town.'),'ask_shaheen':('Ask Shaheen','Questions and answers published with consent.')}
+for key,(title,desc) in MODULES.items():
+    if C['modules'].get(key):
+        body=f'<h1>{E(title)}</h1><p>{E(desc)}</p><p>[CONFIRM content and permissions before publication]</p>'
+        if key=='survey':body+=form('survey_form_endpoint',[TOWN,('message','Top issue','message','Describe one issue. Do not include personal information.')],'Submit response','Only aggregated totals may be published.')
+        if key=='bill_explainers':body+='<p>'+a(OFFICIAL['legislature'],'Massachusetts Legislature')+'</p>'
+        if key=='town_pages':body+=''.join(f'<h2>{E(t)}</h2><p>[CONFIRM local issues and events]</p>' for t in ['Hopkinton','Holliston','Sherborn','Millis'])
+        page(key.replace('_','-'),title,desc,body)
+# Multilingual stub intentionally not published without translations.
+NAV=['index','about','issues','notes','help','contact']
+if STAGE>=2:NAV+=['priorities','events','involved','donate','press']
+if STAGE>=3:NAV+=['nomination','voter-info']+(['primary'] if 'primary' in P else [])+['debates','record']
+if STAGE>=4:NAV+=['vote-plan','shifts','videos','election-night']
+if STAGE>=5:NAV+=['thank-you']
+NAV+=list(k for k in P if k not in NAV and k not in ('endorsements',))
+if 'endorsements' in P:NAV.append('endorsements')
+if STAGE==5 and C['election_outcome']=='not_elected':NAV=['index','about','issues','notes','help','contact','thank-you']
+for slug,(title,desc,body,minstage) in P.items():
+    if slug not in NAV and slug!='index':continue
+    nav=''.join(f'<li>{a("index.html" if k=="index" else k+".html",P[k][0],False).replace("<a ","<a aria-current=\"page\" ",1) if k==slug else a("index.html" if k=="index" else k+".html",P[k][0],False)}</li>' for k in NAV)
+    footer='<p>Accessibility: We aim for an accessible site. For assistance, use our '+local('contact','contact form')+'.</p>'
+    if STAGE>=2:footer+=f'<p>Paid for by the {E(C["committee_name"])}</p>'
+    banner=''
+    if STAGE==4 and slug=='index':banner='<div class="callout"><strong>Election Day information: check the official state source.</strong> '+a(OFFICIAL['state'],'Find your polling place')+'</div>'
+    schema={'@context':'https://schema.org','@type':'Person','name':'Shaheen Arif','url':C['site_url'],'homeLocation':{'@type':'Place','name':'Hopkinton, Massachusetts'}}
+    canonical=C['site_url'].rstrip('/')+'/'+('' if slug=='index' else slug+'.html')
+    analytics=''
+    if C.get('cloudflare_analytics_token'):analytics='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='+E(json.dumps({'token':C['cloudflare_analytics_token']}))+'></script>'
+    document=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)} | Shaheen Arif</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(canonical)}"><meta property="og:title" content="{E(title)} | Shaheen Arif"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{E(canonical)}"><!-- [PHOTO NEEDED] Set og:image after a real, approved photo is available. --><link rel="stylesheet" href="assets/site.css"><link rel="alternate" type="application/rss+xml" title="Shaheen Arif Notes" href="feed.xml"><script type="application/ld+json">{json.dumps(schema).replace('<','\\u003c')}</script>{analytics}</head><body><a class="skip" href="#main">Skip to main content</a><header class="site-header"><div class="wrap topbar"><a class="brand" href="index.html">Shaheen Arif</a><button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav id="primary-nav" aria-label="Primary navigation"><ul>{nav}</ul></nav></div></header><main id="main">{banner}{body if slug=='index' else '<section class="section wrap">'+body+'</section>'}</main><footer><div class="wrap footer-row"><div><strong>Shaheen Arif</strong><p>Hopkinton, Massachusetts</p>{footer}</div><div>{local('contact','Contact')} · {local('notes','Notes')}</div></div></footer><script src="assets/site.js" defer></script></body></html>'''
+    (D/('index.html' if slug=='index' else slug+'.html')).write_text(document)
+urls=[C['site_url'].rstrip('/')+'/'+('' if p.name=='index.html' else p.name) for p in D.glob('*.html')]
+(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+xml(u)+'</loc></url>' for u in urls)+'</urlset>')
+(D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+C['site_url'].rstrip('/')+'/sitemap.xml\n')
+items=''.join(f'<item><title>{xml(n["title"])}</title><description>{xml(n["body"])}</description><link>{xml(C["site_url"].rstrip("/")+"/notes.html")}</link><pubDate>{datetime.fromisoformat(n["date"]).strftime("%a, %d %b %Y 00:00:00 +0000")}</pubDate></item>' for n in notes)
+(D/'feed.xml').write_text('<?xml version="1.0"?><rss version="2.0"><channel><title>Shaheen Arif Notes</title><link>'+xml(C['site_url'])+'</link><description>Local civic notes</description>'+items+'</channel></rss>')
+print('Built stage',STAGE,'with',len(list(D.glob('*.html'))),'pages')
