@@ -60,6 +60,7 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <p>Shaheen is the editor of Boston Daily, a digital local newspaper, and founded GetServices.ai to help small businesses put AI to practical use. [CONFIRM which ventures to name publicly]</p>
 <h2>Serving Hopkinton</h2>
 <p>In November 2026, Shaheen applied to serve on Hopkinton\u2019s Appropriation Committee, Capital Improvement Committee and Elmwood Reuse Committee. Appointments are made by the Select Board. [CONFIRM status; update only upon appointment]</p>
+<figure class="portrait"><img src="assets/shaheen-mass-dems.jpg" width="1196" height="897" alt="Shaheen Arif with the Chair of the Massachusetts Democratic Party at a Mass Dems event" loading="lazy"><figcaption>Shaheen with [CONFIRM full name], Chair of the Massachusetts Democratic Party. [CONFIRM written permission to publish before launch]</figcaption></figure>
 <h2>At a glance</h2>
 <h3>Public service</h3>
 <ul class="list"><li>Union Council Chairman, Gujrat district, Punjab (2015\u20132019) [CONFIRM]</li><li>District Council member (2015\u20132018) [CONFIRM]</li><li>Information Secretary, Local Councils Association of the Punjab (2018\u20132020) [CONFIRM]</li><li>Hopkinton committee applicant (2026) [CONFIRM]</li></ul>
