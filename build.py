@@ -52,6 +52,7 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <h2>A new home in Massachusetts</h2>
 <p>After coming to the United States, Shaheen lived in Warrington, Pennsylvania, before settling in Hopkinton, where he and his wife are raising their family in a household of five. [CONFIRM year of move and permission to mention family]</p>
 <p>[CONFIRM: Shaheen to add what drew the family to Hopkinton and what they love about it]</p>
+<figure class="portrait"><img src="assets/shaheen-family-carousel.jpg" width="1471" height="1103" alt="Shaheen Arif taking a selfie with his family on a carousel" loading="lazy"><figcaption>Family time on the carousel. [CONFIRM where and when]</figcaption></figure>
 <h2>25 years in technology</h2>
 <p>Shaheen has spent 25 years in IT. Today he works as an AI implementer in health care technology, helping hospital teams adopt AI safely while protecting patient privacy. [CONFIRM details and whether to name employer]</p>
 <p>Earlier in his U.S. career he worked as a ServiceNow developer and administrator at Academy Mortgage Corporation, a Senior Principal Software Engineer at Dell Technologies, and a project manager at TechWise Digital. [CONFIRM titles and order]</p>
