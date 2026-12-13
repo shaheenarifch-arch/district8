@@ -42,7 +42,7 @@ page('index','Home','Shaheen Arif, Hopkinton neighbor and problem solver.',f'''<
 page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punjab, a new home in Hopkinton, and 25 years in technology.','''<h1>Meet Shaheen</h1>
 <figure class="portrait"><img src="assets/shaheen-family.jpg" width="975" height="975" alt="Shaheen Arif with his wife and their three children, sitting on a stone wall at a riverside overlook" loading="lazy"><figcaption>Shaheen with his family.</figcaption></figure>
 <h2>Where it began</h2>
-<p>Shaheen grew up in Kharian, in Gujrat district, Punjab, Pakistan, where his family still keeps a small rose farm. [CONFIRM: a childhood story in Shaheen\u2019s own words]</p>
+<p>Shaheen grew up in Bhaddar, near Kharian, in Gujrat district, Punjab, Pakistan, where he still owns ancestral land. [CONFIRM: a childhood story in Shaheen\u2019s own words]</p>
 <p>He earned a Bachelor of Science and went on to graduate study in Mass Communication at Allama Iqbal Open University (2003\u20132005). [CONFIRM exact credentials against documents]</p>
 <h2>A life of public service</h2>
 <p>From 1999 to 2010, Shaheen served ten years in Pakistan\u2019s military, where his work included data centers and networking.</p>
