@@ -17,7 +17,7 @@ if D.exists(): shutil.rmtree(D)
 D.mkdir()
 shutil.copytree(ROOT/'assets',D/'assets')
 E=lambda s:html.escape(str(s),quote=True)
-OFFICIAL={'rmv':'https://www.mass.gov/orgs/massachusetts-registry-of-motor-vehicles','211':'https://mass211.org/','legislature':'https://malegislature.gov/','state':'https://www.sec.state.ma.us/','hopkinton':'https://www.hopkintonma.gov/','holliston':'https://www.townofholliston.us/','sherborn':'https://www.sherbornma.org/','millis':'https://www.millisma.gov/'}
+OFFICIAL={'rmv':'https://www.mass.gov/orgs/massachusetts-registry-of-motor-vehicles','211':'https://mass211.org/','legislature':'https://malegislature.gov/','findleg':'https://malegislature.gov/Search/FindMyLegislator','state':'https://www.sec.state.ma.us/','hopkinton':'https://www.hopkintonma.gov/','holliston':'https://www.townofholliston.us/','sherborn':'https://www.sherbornma.org/','millis':'https://www.millisma.gov/'}
 def a(url,label,external=True):
     return f'<a href="{E(url)}"'+(' target="_blank" rel="noopener noreferrer"' if external else '')+f'>{E(label)}</a>'
 def local(slug,label):return a(slug+'.html',label,False)
@@ -42,6 +42,7 @@ page('index','Home','Shaheen Arif, Hopkinton neighbor and problem solver.',f'''<
 page('about','About Shaheen','Background and community involvement of Shaheen Arif.','''<h1>About Shaheen</h1><p>Shaheen Arif is a Hopkinton resident. Married, household of five. [CONFIRM wording]</p><p>Shaheen works as an AI implementer in health care technology and has 25 years of experience in IT. [CONFIRM details and whether to name employer]</p><p>Earlier public service: elected union council chairman in Pakistan, 2015–2019. [CONFIRM wording and documentation]</p><h2>Education</h2><p>[CONFIRM exact credentials against documents]</p><h2>Hopkinton involvement</h2><p>Applications to the Appropriation, Capital Improvement and Elmwood Reuse committees. [CONFIRM exact committee names and application status; update only upon appointment]</p><h2>Why I serve</h2><p>[CONFIRM: Shaheen to write this paragraph]</p><p>[PHOTO NEEDED] Real portrait with permission.</p>''')
 page('issues','Issues','Local and state issues Shaheen is learning about.','''<h1>Issues</h1><article><h2>Fair, respectful service at the Milford RMV</h2><h3>The problem</h3><p>Access to respectful service and language interpretation can matter when residents need help with state services. [CONFIRM specific experience and claims]</p><h3>What Shaheen is doing</h3><p>[CONFIRM specific documented actions]</p><h3>Official sources</h3><p>'''+a(OFFICIAL['rmv'],'Massachusetts RMV')+'''</p></article><hr class="divider"><article><h2>Issue 2 [CONFIRM]</h2><p><strong>Problem:</strong> [CONFIRM]</p><p><strong>What Shaheen is doing:</strong> [CONFIRM]</p><p><strong>Official sources:</strong> [CONFIRM]</p></article><hr class="divider"><article><h2>Issue 3 [CONFIRM]</h2><p><strong>Problem:</strong> [CONFIRM]</p><p><strong>What Shaheen is doing:</strong> [CONFIRM]</p><p><strong>Official sources:</strong> [CONFIRM]</p></article>''')
 page('help','Community help desk','Official resources for navigating Massachusetts agencies.','<h1>Community help desk</h1><p class="callout">Shaheen is not a state official. This page points you to the right office.</p><h2>Stuck with a state agency? Here’s who to contact.</h2><ul class="list"><li>'+a(OFFICIAL['rmv'],'Massachusetts RMV')+'</li><li>'+a(OFFICIAL['211'],'Massachusetts 211')+'</li><li>'+a(OFFICIAL['legislature'],'Find your State Representative through the Massachusetts Legislature')+'</li><li>'+a(OFFICIAL['hopkinton'],'Hopkinton Town Hall')+'</li><li>'+a(OFFICIAL['holliston'],'Holliston Town Hall')+'</li><li>'+a(OFFICIAL['sherborn'],'Sherborn Town Hall')+'</li><li>'+a(OFFICIAL['millis'],'Millis Town Hall')+'</li></ul><p>For emergencies, contact the appropriate emergency service, not this website.</p>')
+page('district','The District','Hopkinton and the 8th Middlesex State House district: Hopkinton, Holliston, Sherborn and Precincts 2 and 3 of Millis.','<h1>The 8th Middlesex District</h1><p>Shaheen lives in <strong>Hopkinton</strong>, part of the 8th Middlesex district for the Massachusetts House of Representatives. The district covers Hopkinton, Holliston, Sherborn and Precincts 2 and 3 of Millis.</p><h2>Main towns</h2><div class="cards cards-2">'+''.join(f'<article class="card"><h2>{E(name)}</h2><p>{E(note)}</p><p>'+a(OFFICIAL[key],key.title()+' town website')+'</p></article>' for key,name,note in [('hopkinton','Hopkinton','Shaheen\u2019s hometown. Town meetings, local boards and resident services.'),('holliston','Holliston','Town meetings, local boards and resident services.')])+'</div><h2>Also in the district</h2><ul class="list"><li>'+a(OFFICIAL['sherborn'],'Sherborn town website')+'</li><li>'+a(OFFICIAL['millis'],'Millis town website')+' (Precincts 2 and 3 only)</li></ul><h2>Check your own district</h2><p class="help">District lines can change after redistricting, and only Precincts 2 and 3 of Millis are included. Enter your address in the official Find My Legislator tool to confirm your State Representative and State Senator.</p><ul class="list"><li>'+a(OFFICIAL['findleg'],'Find My Legislator (Massachusetts Legislature)')+'</li><li>'+a(OFFICIAL['state'],'Secretary of the Commonwealth: elections and voter information')+'</li></ul><p class="callout">Shaheen is not a state official. For help with a state agency, see the '+local('help','community help desk')+'.</p>')
 page('contact','Contact','Send Shaheen a message about local issues.','<h1>Contact</h1><p>Share a question or local concern. Please do not include sensitive personal records.</p>'+form('contact_form_endpoint',[NAME,EMAIL,TOWN,MSG]))
 notes=json.loads((ROOT/'content/notes.json').read_text())
 notes_html='<h1>Notes</h1><p>Short notes on town meetings, state bills and local news.</p><p>'+a('feed.xml','Subscribe via RSS',False)+'</p>'
@@ -92,17 +93,45 @@ for key,(title,desc) in MODULES.items():
         if key=='town_pages':body+=''.join(f'<h2>{E(t)}</h2><p>[CONFIRM local issues and events]</p>' for t in ['Hopkinton','Holliston','Sherborn','Millis'])
         page(key.replace('_','-'),title,desc,body)
 # Multilingual stub intentionally not published without translations.
-NAV=['index','about','issues','notes','help','contact']
+NAV=['index','about','district','issues','notes','help','contact']
 if STAGE>=2:NAV+=['priorities','events','involved','donate','press']
 if STAGE>=3:NAV+=['nomination','voter-info']+(['primary'] if 'primary' in P else [])+['debates','record']
 if STAGE>=4:NAV+=['vote-plan','shifts','videos','election-night']
 if STAGE>=5:NAV+=['thank-you']
 NAV+=list(k for k in P if k not in NAV and k not in ('endorsements',))
 if 'endorsements' in P:NAV.append('endorsements')
-if STAGE==5 and C['election_outcome']=='not_elected':NAV=['index','about','issues','notes','help','contact','thank-you']
+if STAGE==5 and C['election_outcome']=='not_elected':NAV=['index','about','district','issues','notes','help','contact','thank-you']
+SOCIAL_NAMES=[('facebook','Facebook'),('x','X (Twitter)'),('instagram','Instagram'),('linkedin','LinkedIn'),('youtube','YouTube')]
+SOC=C.get('social',{})
+for key,_ in SOCIAL_NAMES:
+    if SOC.get(key):assert SOC[key].startswith('https://'),f'social.{key} must be an https:// URL'
+def social_links(cls):
+    # Blank URLs in config/site.json "social" render as visible placeholders, never as dead links.
+    items=''
+    for key,label in SOCIAL_NAMES:
+        url=SOC.get(key,'')
+        items+='<li>'+(a(url,label) if url else f'<span class="social-placeholder" title="[CONFIRM {E(label)} URL in config/site.json]">{E(label)} <small>(link coming soon)</small></span>')+'</li>'
+    return f'<ul class="social {cls}" aria-label="Social media">{items}</ul>'
+# Dropdown groups: a group shows only the pages enabled for this stage; one page shows as a plain link.
+GROUPS=[('About',['about','district','press','endorsements']),('News',['notes','events','videos','debates','record']),('Priorities',['issues','priorities']),('Resources',['help','voter-info','vote-plan'])]
+def nav_link(k,slug):
+    link=a('index.html' if k=='index' else k+'.html',P[k][0],False)
+    return link.replace('<a ','<a aria-current="page" ',1) if k==slug else link
+def build_nav(slug):
+    out,done='',set()
+    for k in NAV:
+        if k in done:continue
+        group=next(((label,[m for m in members if m in NAV]) for label,members in GROUPS if k in members),None)
+        if group and len(group[1])>1:
+            label,members=group; done.update(members); gid='sub-'+label.lower()
+            cur=' class="sub-toggle current"' if slug in members else ' class="sub-toggle"'
+            out+=f'<li class="has-sub"><button type="button"{cur} aria-expanded="false" aria-controls="{gid}">{E(label)}</button><ul class="submenu" id="{gid}">'+''.join(f'<li>{nav_link(m,slug)}</li>' for m in members)+'</ul></li>'
+        else:
+            done.add(k); out+=f'<li>{nav_link(k,slug)}</li>'
+    return out
 for slug,(title,desc,body,minstage) in P.items():
     if slug not in NAV and slug!='index':continue
-    nav=''.join(f'<li>{a("index.html" if k=="index" else k+".html",P[k][0],False).replace("<a ","<a aria-current=\"page\" ",1) if k==slug else a("index.html" if k=="index" else k+".html",P[k][0],False)}</li>' for k in NAV)
+    nav=build_nav(slug)
     footer='<p>Accessibility: We aim for an accessible site. For assistance, use our '+local('contact','contact form')+'.</p>'
     if STAGE>=2:footer+=f'<p>Paid for by the {E(C["committee_name"])}</p>'
     banner=''
@@ -111,7 +140,7 @@ for slug,(title,desc,body,minstage) in P.items():
     canonical=C['site_url'].rstrip('/')+'/'+('' if slug=='index' else slug+'.html')
     analytics=''
     if C.get('cloudflare_analytics_token'):analytics='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='+E(json.dumps({'token':C['cloudflare_analytics_token']}))+'></script>'
-    document=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)} | Shaheen Arif</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(canonical)}"><meta property="og:title" content="{E(title)} | Shaheen Arif"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{E(canonical)}"><!-- [PHOTO NEEDED] Set og:image after a real, approved photo is available. --><link rel="stylesheet" href="assets/site.css"><link rel="alternate" type="application/rss+xml" title="Shaheen Arif Notes" href="feed.xml"><script type="application/ld+json">{json.dumps(schema).replace('<','\\u003c')}</script>{analytics}</head><body><a class="skip" href="#main">Skip to main content</a><header class="site-header"><div class="wrap topbar"><a class="brand" href="index.html">Shaheen Arif</a><button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav id="primary-nav" aria-label="Primary navigation"><ul>{nav}</ul></nav></div></header><main id="main">{banner}{body if slug=='index' else '<section class="section wrap">'+body+'</section>'}</main><footer><div class="wrap footer-row"><div><strong>Shaheen Arif</strong><p>Hopkinton, Massachusetts</p>{footer}</div><div>{local('contact','Contact')} · {local('notes','Notes')}</div></div></footer><script src="assets/site.js" defer></script></body></html>'''
+    document=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)} | Shaheen Arif</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(canonical)}"><meta property="og:title" content="{E(title)} | Shaheen Arif"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{E(canonical)}"><!-- [PHOTO NEEDED] Set og:image after a real, approved photo is available. --><link rel="stylesheet" href="assets/site.css"><link rel="alternate" type="application/rss+xml" title="Shaheen Arif Notes" href="feed.xml"><script type="application/ld+json">{json.dumps(schema).replace('<','\\u003c')}</script>{analytics}</head><body><a class="skip" href="#main">Skip to main content</a><header class="site-header"><div class="social-strip"><div class="wrap">{social_links("social-header")}</div></div><div class="wrap topbar"><a class="brand" href="index.html">Shaheen Arif</a><button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button><nav id="primary-nav" aria-label="Primary navigation"><ul>{nav}</ul></nav></div></header><main id="main">{banner}{body if slug=='index' else '<section class="section wrap">'+body+'</section>'}</main><footer><div class="wrap footer-row"><div><strong>Shaheen Arif</strong><p>Hopkinton, Massachusetts</p>{footer}</div><div>{local('contact','Contact')} · {local('notes','Notes')} · {local('district','The District')}{social_links('social-footer')}</div></div></footer><script src="assets/site.js" defer></script></body></html>'''
     (D/('index.html' if slug=='index' else slug+'.html')).write_text(document)
 urls=[C['site_url'].rstrip('/')+'/'+('' if p.name=='index.html' else p.name) for p in D.glob('*.html')]
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+xml(u)+'</loc></url>' for u in urls)+'</urlset>')

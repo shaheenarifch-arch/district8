@@ -11,7 +11,7 @@ class Links(HTMLParser):
 class TestSite(unittest.TestCase):
     def test_stage_one_only(self):
         cfg=json.loads((ROOT/'config/site.json').read_text());self.assertEqual(cfg['stage'],1)
-        self.assertEqual(len(list(D.glob('*.html'))),6)
+        self.assertEqual(len(list(D.glob('*.html'))),7)
         alltext=' '.join(p.read_text() for p in D.glob('*.html'))
         for term in ['Paid for by','Donate','Volunteer','Election Day','nomination papers','military academy']:
             self.assertNotIn(term,alltext)
