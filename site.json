@@ -3,7 +3,9 @@
   "party_route": "TBD",
   "donation_url": "",
   "committee_name": "",
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "site_url": "https://shaheenarif.com",
   "site_email": "[CONFIRM SITE EMAIL]",
   "contact_form_endpoint": "",
@@ -26,5 +28,12 @@
     "gallery": false,
     "town_pages": false,
     "ask_shaheen": false
+  },
+  "social": {
+    "facebook": "",
+    "x": "",
+    "instagram": "",
+    "linkedin": "",
+    "youtube": ""
   }
 }
