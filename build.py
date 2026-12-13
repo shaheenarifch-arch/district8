@@ -58,6 +58,7 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <p>Shaheen has spent 25 years in IT. Today he works as an AI implementer in health care technology, helping hospital teams adopt AI safely while protecting patient privacy. [CONFIRM details and whether to name employer]</p>
 <p>Earlier in his U.S. career he worked as a ServiceNow developer and administrator at Academy Mortgage Corporation, a Senior Principal Software Engineer at Dell Technologies, and a project manager at TechWise Digital. [CONFIRM titles and order]</p>
 <p>He holds the PMP project management certification and ServiceNow certifications. [CONFIRM exact list]</p>
+<figure class="portrait portrait-sm"><img src="assets/shaheen-knowledge25.jpg" width="621" height="1103" alt="Shaheen Arif wearing a headset and a ServiceNow Knowledge 25 badge while working live support at the conference" loading="lazy"><figcaption>Working live support at ServiceNow Knowledge 25. [CONFIRM role wording]</figcaption></figure>
 <h2>Building things</h2>
 <p>Shaheen is the editor of Boston Daily, a digital local newspaper, and founded GetServices.ai to help small businesses put AI to practical use. [CONFIRM which ventures to name publicly]</p>
 <h2>Serving Hopkinton</h2>
