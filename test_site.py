@@ -28,7 +28,13 @@ class TestSite(unittest.TestCase):
     def test_metadata_and_forms(self):
         for p in D.glob('*.html'):
             s=p.read_text();self.assertIn('name="description"',s);self.assertIn('og:title',s);self.assertIn('lang="en"',s);self.assertIn('href="#main"',s)
-        self.assertIn('disabled',(D/'contact.html').read_text())
+        # A form with an endpoint is enabled; a form without one is shown disabled (never a false success).
+        import json,re
+        cfg=json.loads((ROOT/'config'/'site.json').read_text()) if (ROOT/'config'/'site.json').exists() else {}
+        c=(D/'contact.html').read_text();btn=re.search(r'<button type="submit"[^>]*>',c).group(0)
+        if cfg.get('contact_form_endpoint'):
+            self.assertTrue(cfg['contact_form_endpoint'].startswith('https://'));self.assertNotIn('disabled',btn);self.assertIn(f'data-endpoint="{cfg["contact_form_endpoint"]}"',c)
+        else:self.assertIn('disabled',btn)
     def test_feeds(self):
         import xml.etree.ElementTree as ET
         ET.parse(D/'sitemap.xml');ET.parse(D/'feed.xml')
