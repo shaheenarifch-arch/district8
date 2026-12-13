@@ -42,12 +42,13 @@ page('index','Home','Shaheen Arif, Hopkinton neighbor and problem solver.',f'''<
 page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punjab, a new home in Hopkinton, and 25 years in technology.','''<h1>Meet Shaheen</h1>
 <figure class="portrait"><img src="assets/shaheen-family.jpg" width="975" height="975" alt="Shaheen Arif with his wife and their three children, sitting on a stone wall at a riverside overlook" loading="lazy"><figcaption>Shaheen with his family.</figcaption></figure>
 <h2>Where it began</h2>
-<p>Shaheen\u2019s roots are in the Kharian area of Gujrat district, in Punjab, Pakistan, where his family still keeps a small rose farm. [CONFIRM hometown, family background and a childhood story in Shaheen\u2019s own words]</p>
+<p>Shaheen grew up in Kharian, in Gujrat district, Punjab, Pakistan, where his family still keeps a small rose farm. [CONFIRM: a childhood story in Shaheen\u2019s own words]</p>
 <p>He earned a Bachelor of Science and went on to graduate study in Mass Communication at Allama Iqbal Open University (2003\u20132005). [CONFIRM exact credentials against documents]</p>
 <h2>A life of public service</h2>
+<p>From 1999 to 2010, Shaheen served ten years in Pakistan\u2019s military, where his work included data centers and networking.</p>
 <p>In December 2015, voters elected Shaheen chairman of his union council in Gujrat district, a local government seat he held until 2019. He also served on the District Council from 2015 to 2018. [CONFIRM titles and dates]</p>
 <p>In October 2018, the Local Councils Association of the Punjab elected him its Information Secretary, a role he held until 2020. [CONFIRM wording]</p>
-<p>Before that, he ran his own business from 2011 to 2015. [CONFIRM type of business and whether to include]</p>
+<p>After leaving the military, he ran his own business from 2011 to 2015. [CONFIRM type of business and whether to include]</p>
 <p>[CONFIRM: Shaheen to add what public service taught him \u2014 a problem he solved for neighbors as chairman]</p>
 <h2>A new home in Massachusetts</h2>
 <p>After coming to the United States, Shaheen lived in Warrington, Pennsylvania, before settling in Hopkinton, where he and his wife are raising their family in a household of five. [CONFIRM year of move and permission to mention family]</p>
@@ -63,10 +64,10 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <p>Shaheen is the editor of Boston Daily, a digital local newspaper, and founded GetServices.ai to help small businesses put AI to practical use. [CONFIRM which ventures to name publicly]</p>
 <h2>Serving Hopkinton</h2>
 <p>In November 2026, Shaheen applied to serve on Hopkinton\u2019s Appropriation Committee, Capital Improvement Committee and Elmwood Reuse Committee. Appointments are made by the Select Board. [CONFIRM status; update only upon appointment]</p>
-<figure class="portrait"><img src="assets/shaheen-mass-dems.jpg" width="1196" height="897" alt="Shaheen Arif with the Chair of the Massachusetts Democratic Party at a Mass Dems event" loading="lazy"><figcaption>Shaheen with [CONFIRM full name], Chair of the Massachusetts Democratic Party. [CONFIRM written permission to publish before launch]</figcaption></figure>
+<figure class="portrait"><img src="assets/shaheen-mass-dems.jpg" width="1196" height="897" alt="Shaheen Arif with the Chair of the Massachusetts Democratic Party at a Mass Dems event" loading="lazy"><figcaption>Shaheen with Steve Kerrigan, Chair of the Massachusetts Democratic Party. [CONFIRM written permission to publish before launch]</figcaption></figure>
 <h2>At a glance</h2>
 <h3>Public service</h3>
-<ul class="list"><li>Union Council Chairman, Gujrat district, Punjab (2015\u20132019) [CONFIRM]</li><li>District Council member (2015\u20132018) [CONFIRM]</li><li>Information Secretary, Local Councils Association of the Punjab (2018\u20132020) [CONFIRM]</li><li>Hopkinton committee applicant (2026) [CONFIRM]</li></ul>
+<ul class="list"><li>Pakistan military, ten years (1999\u20132010)</li><li>Union Council Chairman, Gujrat district, Punjab (2015\u20132019) [CONFIRM]</li><li>District Council member (2015\u20132018) [CONFIRM]</li><li>Information Secretary, Local Councils Association of the Punjab (2018\u20132020) [CONFIRM]</li><li>Hopkinton committee applicant (2026) [CONFIRM]</li></ul>
 <h3>Professional</h3>
 <ul class="list"><li>AI implementer, health care technology [CONFIRM employer naming]</li><li>Dell Technologies, Senior Principal Software Engineer [CONFIRM]</li><li>Academy Mortgage Corporation, ServiceNow Developer/Administrator [CONFIRM]</li><li>TechWise Digital, Project Manager [CONFIRM]</li><li>PMP and ServiceNow certifications [CONFIRM]</li></ul>
 <h3>Community</h3>
