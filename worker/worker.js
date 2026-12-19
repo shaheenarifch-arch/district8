@@ -73,9 +73,51 @@ footer a{color:#fff}footer strong{color:#fff;font-size:17px}footer .row{display:
 footer p{margin:.35em 0}footer .small{opacity:.85;font-size:14px}
 `;
 
+const THEME = 'green';
+const THEMES = {
+  navy: { color: '#0e2b4a', vars: `body.home{--brand:#0e2b4a;--accent:#1d6fb8;--bg:#f4f6f9;--hero-bg:linear-gradient(135deg,#0e2b4a 0%,#173f6b 100%);--hero-ink:#fff;--hero-muted:#c9d7e8;--chip-line:rgba(255,255,255,.35);--chip-bg:rgba(255,255,255,.08);--band:#fff;--head:Georgia,"Times New Roman",serif;--eyebrow:#9cc3ec}` },
+  green: { color: '#1f4d3a', vars: `body.home{--brand:#1f4d3a;--accent:#2e7d5b;--bg:#f7f5ef;--hero-bg:#efe9da;--hero-ink:#1c2b22;--hero-muted:#4d5b52;--chip-line:#cfc6b0;--chip-bg:#fffdf7;--band:#fff;--head:Georgia,"Times New Roman",serif;--eyebrow:#2e7d5b;--line:#e3ddcd}` },
+  modern: { color: '#111827', vars: `body.home{--brand:#111827;--accent:#b4441b;--bg:#fff;--hero-bg:#fff;--hero-ink:#111827;--hero-muted:#4b5563;--chip-line:#d1d5db;--chip-bg:#fff;--band:#f6f6f4;--head:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--eyebrow:#b4441b;--line:#e5e7eb}` },
+};
+const HOME_CSS = `
+body.home .wrap{max-width:1120px;padding:0 20px}
+body.home .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+body.home .brand{font-family:var(--head);font-size:1.25rem}
+body.home .topnote{color:#d6e1ee;font-size:14px}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,500px);gap:48px;align-items:center}
+.hero h1{font-family:var(--head);color:var(--hero-ink);font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;margin:.15em 0 .45em;letter-spacing:-.01em}
+.hero .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;color:var(--eyebrow);margin:0}
+.hero .lead{font-size:1.2rem}
+.hero .q{font-size:1.08rem}
+.hero p{color:var(--hero-ink)}.hero .tags,.hero .help{color:var(--hero-muted)}
+.hero .sig{font-family:var(--head);font-style:italic;font-size:1.1rem}
+.hero .share-h{color:var(--hero-ink);font-size:1rem;margin:22px 0 6px;text-transform:uppercase;letter-spacing:.08em}
+.hero .share a,.hero .share button{background:var(--chip-bg);color:var(--hero-ink);border-color:var(--chip-line)}
+.hero .share a:hover,.hero .share button:hover{border-color:var(--hero-ink)}
+.hero-photo{margin:0}.hero-photo figcaption{color:var(--hero-muted);font-size:13px;text-align:center;margin-top:8px}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.band{background:var(--band);padding:44px 0;border-bottom:1px solid var(--line)}
+.band h2,.two h2{font-family:var(--head);font-size:1.6rem;color:var(--brand)}
+.band .opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.band .opts a{position:relative;padding:18px 16px 16px;border-radius:14px;background:var(--bg);transition:transform .15s,border-color .15s}
+.band .opts a:hover{transform:translateY(-2px)}
+.band .opts .n{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:var(--brand);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+.band .opts strong{font-size:1.05rem}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin:32px auto;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.about-card{text-align:center;position:sticky;top:20px}
+.about-card img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.about-card h2{margin:12px 0 6px}
+body.home footer .wrap{max-width:1120px}
+@media(max-width:900px){.band .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.about-card{position:static}}
+@media(max-width:760px){.hero{padding:28px 0 36px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-photo{max-width:560px;margin:0 auto;width:100%}body.home .topnote{display:none}}
+@media(max-width:420px){.band .opts{grid-template-columns:1fr}}
+`;
+
 function page() {
   const title = 'Elmwood: What Would You Like to See? | Shaheen Arif, Hopkinton';
-  const desc = "Hopkinton's Elmwood Reuse Committee member Shaheen Arif asks residents: senior living, income-restricted housing, municipal reuse, or sale or lease? Watch the clip and share your view.";
+  const desc = "Hopkinton's Elmwood Reuse Committee member Shaheen Arif asks residents: senior living, income-restricted housing, municipal reuse, or sale or lease? Share your view.";
   const shareText = 'Elmwood: What would you like to see? Share your view with Shaheen Arif, Elmwood Reuse Committee, Hopkinton';
   const u = encodeURIComponent(SITE + '/');
   const t = encodeURIComponent(shareText);
@@ -85,8 +127,7 @@ function page() {
     '@context': 'https://schema.org', '@graph': [
       { '@type': 'Person', '@id': SITE + '/#shaheen', name: 'Shaheen Arif', url: SITE, image: SITE + '/img/shaheen-headshot.jpg',
         jobTitle: 'AI Implementer', homeLocation: { '@type': 'Place', name: 'Hopkinton, Massachusetts' }, sameAs: SOCIAL.map((s) => s[1]) },
-      { '@type': 'WebPage', name: title, url: SITE + '/', description: desc, author: { '@id': SITE + '/#shaheen' },
-        video: { '@type': 'VideoObject', name: 'Elmwood: What Would You Like to See?', description: desc, contentUrl: SITE + '/elmwood-clip.mp4', thumbnailUrl: SITE + '/img/og-elmwood.jpg', uploadDate: '2026-12-19' } },
+      { '@type': 'WebPage', name: title, url: SITE + '/', description: desc, author: { '@id': SITE + '/#shaheen' } },
     ],
   };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -95,23 +136,23 @@ function page() {
 <meta property="og:title" content="Elmwood: What Would You Like to See?"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}/img/og-elmwood.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shaheen Arif, Elmwood School Reuse Committee, Hopkinton MA">
-<meta property="og:video" content="${SITE}/elmwood-clip.mp4"><meta property="og:video:type" content="video/mp4">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Shaheenarifch"><meta name="twitter:image" content="${SITE}/img/og-elmwood.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2b4a"><script type="application/ld+json">${JSON.stringify(ld)}</script><style>${CSS}</style></head>
-<body><a class="skip" href="#main">Skip to main content</a>
-<header class="top"><div class="wrap"><a href="/">Shaheen Arif</a></div></header>
-<main id="main"><div class="wrap">
-<section aria-labelledby="h1">
+<meta name="theme-color" content="${THEMES[THEME].color}"><script type="application/ld+json">${JSON.stringify(ld)}</script><style>${CSS}${THEMES[THEME].vars}${HOME_CSS}</style></head>
+<body class="home"><a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap topbar"><a class="brand" href="/">Shaheen Arif</a><span class="topnote">Elmwood School Reuse Committee · Hopkinton, MA</span></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
+<div class="hero-text">
+<p class="eyebrow">Community input · Elmwood School</p>
 <h1 id="h1">Elmwood: What Would You Like to See?</h1>
-<p>As a member of Hopkinton's Elmwood Reuse Committee, I want to hear from you first.</p>
-<p><strong>Senior living? Income-restricted housing? Municipal reuse? Sale or lease?</strong></p>
-<video controls playsinline preload="metadata" width="1080" height="1920" poster="/img/elmwood-poster.jpg"><source src="/elmwood-clip.mp4?v=2" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video>
-<p>This short clip shows the process I believe in: ask residents, gather the facts, weigh every option in the open, reach a shared plan — then build it right, with every detail addressed.</p>
+<p class="lead">As a member of Hopkinton's Elmwood Reuse Committee, I want to hear from you first.</p>
+<p class="q"><strong>Senior living? Income-restricted housing? Municipal reuse? Sale or lease?</strong></p>
+<p>The process I believe in: ask residents, gather the facts, weigh every option in the open, reach a shared plan — then build it right, with every detail addressed.</p>
 <p>No decision has been made. Your feedback is part of how we get there. What would you like to see for Elmwood?</p>
 <p class="sig">— Shaheen Arif</p>
 <p class="tags">#Hopkinton #HopkintonMA #Elmwood #CommunityInput</p>
-<h2 id="share-h">Share this page</h2>
+<h2 id="share-h" class="share-h">Share this page</h2>
 <div class="share" role="group" aria-labelledby="share-h">
 <button type="button" id="native-share" hidden>Share…</button>
 <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
@@ -121,18 +162,21 @@ function page() {
 <a href="mailto:?subject=${encodeURIComponent('Elmwood: What would you like to see?')}&amp;body=${t}%0A%0A${u}">Email</a>
 <button type="button" id="copy-link">Copy link</button>
 </div>
-<p class="help" id="share-status" role="status" aria-live="polite">Sharing helps more Hopkinton residents have their say.</p>
-</section>
+<p class="help share-status" id="share-status" role="status" aria-live="polite">Sharing helps more Hopkinton residents have their say.</p>
+</div>
+<figure class="hero-photo"><img src="/img/elmwood-school.jpg" width="1200" height="900" alt="AI illustration of a brick school building with an Elmwood School sign"><figcaption>AI illustration — not a photo of the actual building</figcaption></figure>
+</div></section>
 
-<section aria-labelledby="opt-h">
+<section class="band" aria-labelledby="opt-h"><div class="wrap">
 <h2 id="opt-h">Tell me which option you'd like for Elmwood</h2>
 <p class="help">Tap an option to send a quick email. Add any details or ideas you'd like.</p>
-<div class="opts">${OPTIONS.map(([o, s]) => `<a href="${mail('Elmwood feedback: ' + o)}"><strong>${o}</strong><span>${s}</span></a>`).join('')}</div>
-<a class="btn primary" href="${mail('Elmwood feedback')}">Share your feedback</a>
+<div class="opts">${OPTIONS.map(([o, s], i) => `<a href="${mail('Elmwood feedback: ' + o)}"><span class="n">${i + 1}</span><strong>${o}</strong><span>${s}</span></a>`).join('')}</div>
+<p><a class="btn primary" href="${mail('Elmwood feedback')}">Share your feedback</a></p>
 <p class="help">Need help? Tapping an option or the button opens your email app with the subject filled in.${contact ? ' If nothing opens, email ' + contact + '.' : ' If nothing opens, post a comment below instead.'}</p>
-</section>
+</div></section>
 
-<section aria-labelledby="c-h">
+<div class="wrap two">
+<section class="card" aria-labelledby="c-h">
 <h2 id="c-h">Comments</h2>
 <p class="help">Share your view publicly. Comments are reviewed before they appear, usually within a day. Please be respectful and keep to Elmwood. Fellow committee members: under the Open Meeting Law, please don't use this page to discuss committee business with each other — bring that to a posted meeting. <a href="https://www.mass.gov/the-open-meeting-law" target="_blank" rel="noopener">About the Open Meeting Law</a></p>
 <div id="comments" aria-live="polite"><p class="help">Loading comments…</p></div>
@@ -146,18 +190,17 @@ function page() {
 <p class="status" id="c-status" role="status" aria-live="polite"></p>
 </form>
 </section>
-
-<section aria-labelledby="about-h">
+<aside class="card about-card" aria-labelledby="about-h">
+<img src="/img/shaheen-headshot.jpg" width="480" height="480" alt="Shaheen Arif, smiling, in a navy blazer">
 <h2 id="about-h">About Shaheen</h2>
-<div class="about"><img src="/img/shaheen-headshot.jpg" width="480" height="480" alt="Shaheen Arif, smiling, in a navy blazer">
-<div><p>I'm a Hopkinton resident and work for Mass General Brigham, supporting mission-critical applications that help deliver better patient care day to day — and helping the organization transform with AI.</p></div></div>
-</section>
-</div></main>
+<p>I'm a Hopkinton resident and work for Mass General Brigham, supporting mission-critical applications that help deliver better patient care day to day — and helping the organization transform with AI.</p>
+</aside>
+</div>
+</main>
 
 <footer><div class="wrap">
 <div class="row"><div>
 <strong>Shaheen Arif</strong>
-<p>Member, Elmwood School Reuse Committee</p>
 ${contact ? `<p>Contact: ${contact}</p>` : ''}
 </div><nav class="socials" aria-label="Shaheen Arif on social media">${socials}</nav></div>
 <p class="small">For official Elmwood Reuse Committee meeting notices, agendas and minutes, see the <a href="https://www.hopkintonma.gov/" target="_blank" rel="noopener">Town of Hopkinton website</a>. This page shares my own views as one committee member, not an official committee position, and is not an official Town of Hopkinton or Mass General Brigham page.</p>
