@@ -95,8 +95,8 @@ body.home .topnote{color:#d6e1ee;font-size:14px}
 .hero .share-h{color:var(--hero-ink);font-size:1rem;margin:22px 0 6px;text-transform:uppercase;letter-spacing:.08em}
 .hero .share a,.hero .share button{background:var(--chip-bg);color:var(--hero-ink);border-color:var(--chip-line)}
 .hero .share a:hover,.hero .share button:hover{border-color:var(--hero-ink)}
+.hero-photo{margin:0}.hero-photo figcaption{color:var(--hero-muted);font-size:13px;text-align:center;margin-top:8px}
 .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
-.hero-solo{grid-template-columns:minmax(0,820px)}
 .band{background:var(--band);padding:44px 0;border-bottom:1px solid var(--line)}
 .band h2,.two h2{font-family:var(--head);font-size:1.6rem;color:var(--brand)}
 .band .opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
@@ -142,7 +142,7 @@ function page() {
 <body class="home"><a class="skip" href="#main">Skip to main content</a>
 <header class="top"><div class="wrap topbar"><a class="brand" href="/">Shaheen Arif</a><span class="topnote">Elmwood School Reuse Committee · Hopkinton, MA</span></div></header>
 <main id="main">
-<section class="hero" aria-labelledby="h1"><div class="wrap hero-grid hero-solo">
+<section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
 <div class="hero-text">
 <p class="eyebrow">Community input · Elmwood School</p>
 <h1 id="h1">Elmwood: What Would You Like to See?</h1>
@@ -164,7 +164,7 @@ function page() {
 </div>
 <p class="help share-status" id="share-status" role="status" aria-live="polite">Sharing helps more Hopkinton residents have their say.</p>
 </div>
-
+<figure class="hero-photo"><img src="/img/elmwood-poster.jpg" width="720" height="1280" alt="AI illustration: Shaheen Arif in front of a school building labeled Elmwood School"><figcaption>AI illustration — not a photo of the actual building</figcaption></figure>
 </div></section>
 
 <section class="band" aria-labelledby="opt-h"><div class="wrap">
