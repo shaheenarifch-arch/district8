@@ -105,7 +105,7 @@ function page() {
 <h1 id="h1">Elmwood: What Would You Like to See?</h1>
 <p>As a member of Hopkinton's Elmwood Reuse Committee, I want to hear from you first.</p>
 <p><strong>Senior living? Income-restricted housing? Municipal reuse? Sale or lease?</strong></p>
-<video controls playsinline preload="metadata"><source src="/elmwood-clip.mp4" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video>
+<video controls playsinline preload="metadata"><source src="/elmwood-clip.mp4?v=2" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video>
 <p>This short clip shows the process I believe in: ask residents, gather the facts, weigh every option in the open, reach a shared plan — then build it right, with every detail addressed.</p>
 <p>No decision has been made. Your feedback is part of how we get there. What would you like to see for Elmwood?</p>
 <p class="sig">— Shaheen Arif</p>
@@ -151,7 +151,6 @@ function page() {
 <div class="about"><img src="/img/shaheen-headshot.jpg" width="480" height="480" alt="Shaheen Arif, smiling, in a navy blazer">
 <div><p>I'm a Hopkinton resident, an AI implementer and a member of the Elmwood School Reuse Committee. I work at Mass General Brigham on mission-critical applications — every day a step towards better patient care.</p>
 <p>Follow along: ${SOCIAL.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener me">${n}</a>`).join(' · ')}</p></div></div>
-<img class="family" src="/img/shaheen-family.jpg" width="720" height="720" loading="lazy" alt="Shaheen Arif with his wife and their three children, sitting on a stone wall at a riverside overlook">
 </section>
 </div></main>
 
@@ -215,7 +214,7 @@ if(k.value)load();
 </script></body></html>`;
 }
 
-const notFound = () => html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Shaheen Arif</title><style>${CSS}</style></head><body><main><div class="wrap"><section><h1>Page not found</h1><p>That page doesn't exist. <a href="/">Go to the Elmwood page</a>.</p></section></div></main></body></html>`, 404);
+const notFound = () => html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Shaheen Arif</title><style>${CSS}</style></head><body><main><div class="wrap"><section><h1>Page not found</h1><p>That page doesn't exist. <a href="/">Go to the Elmwood page</a>.</p></section></div></main></body></html>`, 404, 'no-store');
 
 async function ensureTable(env) {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, town TEXT, text TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0, ip_hash TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))`).run();
