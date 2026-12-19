@@ -159,7 +159,6 @@ function page() {
 <div class="row"><div>
 <strong>Shaheen Arif</strong>
 <p>Hopkinton resident · AI implementer · Member, Elmwood School Reuse Committee</p>
-<p>Working at Mass General Brigham on mission-critical applications — every day a step towards better patient care.</p>
 ${contact ? `<p>Contact: ${contact}</p>` : ''}
 </div><nav class="socials" aria-label="Shaheen Arif on social media (footer)">${socials}</nav></div>
 <p class="small">For official Elmwood Reuse Committee meeting notices, agendas and minutes, see the <a href="https://www.hopkintonma.gov/" target="_blank" rel="noopener">Town of Hopkinton website</a>. This page shares my own views as one committee member, not an official committee position, and is not an official Town of Hopkinton or Mass General Brigham page.</p>
