@@ -100,7 +100,7 @@ function page() {
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0e2b4a"><script type="application/ld+json">${JSON.stringify(ld)}</script><style>${CSS}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a>
-<header class="top"><div class="wrap"><a href="/">Shaheen Arif</a><nav class="socials" aria-label="Shaheen Arif on social media">${socials}</nav></div></header>
+<header class="top"><div class="wrap"><a href="/">Shaheen Arif</a></div></header>
 <main id="main"><div class="wrap">
 <section aria-labelledby="h1">
 <h1 id="h1">Elmwood: What Would You Like to See?</h1>
@@ -150,17 +150,16 @@ function page() {
 <section aria-labelledby="about-h">
 <h2 id="about-h">About Shaheen</h2>
 <div class="about"><img src="/img/shaheen-headshot.jpg" width="480" height="480" alt="Shaheen Arif, smiling, in a navy blazer">
-<div><p>I'm a Hopkinton resident and work for Mass General Brigham, supporting mission-critical applications that help deliver better patient care day to day — and helping the organization transform with AI.</p>
-<p>Follow along: ${SOCIAL.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener me">${n}</a>`).join(' · ')}</p></div></div>
+<div><p>I'm a Hopkinton resident and work for Mass General Brigham, supporting mission-critical applications that help deliver better patient care day to day — and helping the organization transform with AI.</p></div></div>
 </section>
 </div></main>
 
 <footer><div class="wrap">
 <div class="row"><div>
 <strong>Shaheen Arif</strong>
-<p>Hopkinton resident · Member, Elmwood School Reuse Committee</p>
+<p>Member, Elmwood School Reuse Committee</p>
 ${contact ? `<p>Contact: ${contact}</p>` : ''}
-</div><nav class="socials" aria-label="Shaheen Arif on social media (footer)">${socials}</nav></div>
+</div><nav class="socials" aria-label="Shaheen Arif on social media">${socials}</nav></div>
 <p class="small">For official Elmwood Reuse Committee meeting notices, agendas and minutes, see the <a href="https://www.hopkintonma.gov/" target="_blank" rel="noopener">Town of Hopkinton website</a>. This page shares my own views as one committee member, not an official committee position, and is not an official Town of Hopkinton or Mass General Brigham page.</p>
 <p class="small">© 2026 Shaheen Arif · Hopkinton, Massachusetts</p>
 </div></footer>
