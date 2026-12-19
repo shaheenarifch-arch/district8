@@ -95,14 +95,7 @@ body.home .topnote{color:#d6e1ee;font-size:14px}
 .hero .share-h{color:var(--hero-ink);font-size:1rem;margin:22px 0 6px;text-transform:uppercase;letter-spacing:.08em}
 .hero .share a,.hero .share button{background:var(--chip-bg);color:var(--hero-ink);border-color:var(--chip-line)}
 .hero .share a:hover,.hero .share button:hover{border-color:var(--hero-ink)}
-.hero-video video{display:block;width:100%;height:auto;max-height:82vh;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000;margin:0;box-shadow:0 18px 50px rgba(0,0,0,.28)}
-.hero-video{position:relative}
-.vposter{position:absolute;inset:0;border:0;padding:0;margin:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#000;display:block;width:100%}
-.vposter[hidden]{display:none}
-.vposter img{width:100%;height:100%;object-fit:cover;display:block}
-.vposter .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);padding-left:4px}
-.vposter:hover .play,.vposter:focus-visible .play{transform:translate(-50%,-50%) scale(1.08)}
-.vposter .vhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .band{background:var(--band);padding:44px 0;border-bottom:1px solid var(--line)}
 .band h2,.two h2{font-family:var(--head);font-size:1.6rem;color:var(--brand)}
 .band .opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
@@ -117,13 +110,13 @@ body.home .topnote{color:#d6e1ee;font-size:14px}
 .about-card h2{margin:12px 0 6px}
 body.home footer .wrap{max-width:1120px}
 @media(max-width:900px){.band .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.about-card{position:static}}
-@media(max-width:760px){.hero{padding:28px 0 36px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-video{max-width:360px;margin:0 auto;width:100%}body.home .topnote{display:none}}
+@media(max-width:760px){.hero{padding:28px 0 36px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-photo{max-width:360px;margin:0 auto;width:100%}body.home .topnote{display:none}}
 @media(max-width:420px){.band .opts{grid-template-columns:1fr}}
 `;
 
 function page() {
   const title = 'Elmwood: What Would You Like to See? | Shaheen Arif, Hopkinton';
-  const desc = "Hopkinton's Elmwood Reuse Committee member Shaheen Arif asks residents: senior living, income-restricted housing, municipal reuse, or sale or lease? Watch the clip and share your view.";
+  const desc = "Hopkinton's Elmwood Reuse Committee member Shaheen Arif asks residents: senior living, income-restricted housing, municipal reuse, or sale or lease? Share your view.";
   const shareText = 'Elmwood: What would you like to see? Share your view with Shaheen Arif, Elmwood Reuse Committee, Hopkinton';
   const u = encodeURIComponent(SITE + '/');
   const t = encodeURIComponent(shareText);
@@ -133,8 +126,7 @@ function page() {
     '@context': 'https://schema.org', '@graph': [
       { '@type': 'Person', '@id': SITE + '/#shaheen', name: 'Shaheen Arif', url: SITE, image: SITE + '/img/shaheen-headshot.jpg',
         jobTitle: 'AI Implementer', homeLocation: { '@type': 'Place', name: 'Hopkinton, Massachusetts' }, sameAs: SOCIAL.map((s) => s[1]) },
-      { '@type': 'WebPage', name: title, url: SITE + '/', description: desc, author: { '@id': SITE + '/#shaheen' },
-        video: { '@type': 'VideoObject', name: 'Elmwood: What Would You Like to See?', description: desc, contentUrl: SITE + '/elmwood-clip.mp4', thumbnailUrl: SITE + '/img/og-elmwood.jpg', uploadDate: '2026-12-19' } },
+      { '@type': 'WebPage', name: title, url: SITE + '/', description: desc, author: { '@id': SITE + '/#shaheen' } },
     ],
   };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -143,7 +135,6 @@ function page() {
 <meta property="og:title" content="Elmwood: What Would You Like to See?"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}/img/og-elmwood.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shaheen Arif, Elmwood School Reuse Committee, Hopkinton MA">
-<meta property="og:video" content="${SITE}/elmwood-clip.mp4"><meta property="og:video:type" content="video/mp4">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Shaheenarifch"><meta name="twitter:image" content="${SITE}/img/og-elmwood.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="${THEMES[THEME].color}"><script type="application/ld+json">${JSON.stringify(ld)}</script><style>${CSS}${THEMES[THEME].vars}${HOME_CSS}</style></head>
@@ -156,7 +147,7 @@ function page() {
 <h1 id="h1">Elmwood: What Would You Like to See?</h1>
 <p class="lead">As a member of Hopkinton's Elmwood Reuse Committee, I want to hear from you first.</p>
 <p class="q"><strong>Senior living? Income-restricted housing? Municipal reuse? Sale or lease?</strong></p>
-<p>This short clip shows the process I believe in: ask residents, gather the facts, weigh every option in the open, reach a shared plan — then build it right, with every detail addressed.</p>
+<p>The process I believe in: ask residents, gather the facts, weigh every option in the open, reach a shared plan — then build it right, with every detail addressed.</p>
 <p>No decision has been made. Your feedback is part of how we get there. What would you like to see for Elmwood?</p>
 <p class="sig">— Shaheen Arif</p>
 <p class="tags">#Hopkinton #HopkintonMA #Elmwood #CommunityInput</p>
@@ -172,7 +163,7 @@ function page() {
 </div>
 <p class="help share-status" id="share-status" role="status" aria-live="polite">Sharing helps more Hopkinton residents have their say.</p>
 </div>
-<div class="hero-video"><video id="clip" controls playsinline muted preload="auto" width="1080" height="1920" poster="/img/elmwood-poster.jpg"><source src="/elmwood-clip.mp4?v=2" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video><button type="button" class="vposter" id="vposter" aria-label="Play the Elmwood clip with sound"><img src="/img/elmwood-poster.jpg" width="720" height="1280" alt="Shaheen Arif in front of Elmwood School, Hopkinton"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span><span class="vhint">Play with sound</span></button></div>
+<div class="hero-photo"><img src="/img/elmwood-poster.jpg" width="720" height="1280" alt="Shaheen Arif in front of Elmwood School, Hopkinton"></div>
 </div></section>
 
 <section class="band" aria-labelledby="opt-h"><div class="wrap">
@@ -216,18 +207,6 @@ ${contact ? `<p>Contact: ${contact}</p>` : ''}
 <p class="small">© 2026 Shaheen Arif · Hopkinton, Massachusetts</p>
 </div></footer>
 <script>
-(function(){
-var v=document.getElementById('clip'),ov=document.getElementById('vposter');
-if(v&&ov){
-  var show=function(){if(!v.seeking)ov.hidden=false;};
-  v.addEventListener('play',function(){ov.hidden=true;});
-  v.addEventListener('pause',show);
-  v.addEventListener('ended',function(){v.currentTime=0;ov.hidden=false;});
-  ov.addEventListener('click',function(){v.muted=false;if(v.ended)v.currentTime=0;v.play().catch(function(){ov.hidden=false;});});
-  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!calm){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){ov.hidden=false;});}
-}
-})();
 (function(){
 var url=location.origin+'/',st=document.getElementById('share-status');
 var ns=document.getElementById('native-share');
