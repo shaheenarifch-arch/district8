@@ -150,7 +150,7 @@ function page() {
 <section aria-labelledby="about-h">
 <h2 id="about-h">About Shaheen</h2>
 <div class="about"><img src="/img/shaheen-headshot.jpg" width="480" height="480" alt="Shaheen Arif, smiling, in a navy blazer">
-<div><p>I'm a Hopkinton resident, an AI implementer and a member of the Elmwood School Reuse Committee. I work at Mass General Brigham on mission-critical applications — every day a step towards better patient care.</p>
+<div><p>I'm a Hopkinton resident and work for Mass General Brigham, supporting mission-critical applications that help deliver better patient care day to day — and helping the organization transform with AI.</p>
 <p>Follow along: ${SOCIAL.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener me">${n}</a>`).join(' · ')}</p></div></div>
 </section>
 </div></main>
