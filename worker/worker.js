@@ -295,7 +295,7 @@ export default {
       if (p === '/robots.txt') return new Response(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`, { headers: { 'Content-Type': 'text/plain' } });
       if (p === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc><lastmod>2026-12-19</lastmod></url></urlset>`, { headers: { 'Content-Type': 'application/xml' } });
       if (p === '/favicon.ico') return Response.redirect(SITE + '/img/favicon-32.png', 301);
-      if (p === '/elmwood-clip.mp4') return (await r2(req, env, 'elmwood-clip.mp4', 'video/mp4', 'public, max-age=86400')) || notFound();
+      if (p === '/elmwood-clip.mp4') return (await r2(req, env, 'c2a7fe80-9d3a-4c2f-923e-76c0321393a0.mp4', 'video/mp4', 'public, max-age=86400')) || notFound();
       const im = p.match(/^\/img\/([a-z0-9-]+\.(jpg|png))$/);
       if (im) return (await r2(req, env, 'img/' + im[1], im[2] === 'png' ? 'image/png' : 'image/jpeg', 'public, max-age=604800')) || notFound();
       return notFound();
