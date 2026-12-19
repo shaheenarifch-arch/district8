@@ -96,6 +96,13 @@ body.home .topnote{color:#d6e1ee;font-size:14px}
 .hero .share a,.hero .share button{background:var(--chip-bg);color:var(--hero-ink);border-color:var(--chip-line)}
 .hero .share a:hover,.hero .share button:hover{border-color:var(--hero-ink)}
 .hero-video video{display:block;width:100%;height:auto;max-height:82vh;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000;margin:0;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.hero-video{position:relative}
+.vposter{position:absolute;inset:0;border:0;padding:0;margin:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#000;display:block;width:100%}
+.vposter[hidden]{display:none}
+.vposter img{width:100%;height:100%;object-fit:cover;display:block}
+.vposter .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);padding-left:4px}
+.vposter:hover .play,.vposter:focus-visible .play{transform:translate(-50%,-50%) scale(1.08)}
+.vposter .vhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .band{background:var(--band);padding:44px 0;border-bottom:1px solid var(--line)}
 .band h2,.two h2{font-family:var(--head);font-size:1.6rem;color:var(--brand)}
 .band .opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
@@ -165,7 +172,7 @@ function page() {
 </div>
 <p class="help share-status" id="share-status" role="status" aria-live="polite">Sharing helps more Hopkinton residents have their say.</p>
 </div>
-<div class="hero-video"><video controls playsinline preload="metadata" width="1080" height="1920" poster="/img/elmwood-poster.jpg"><source src="/elmwood-clip.mp4?v=2" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video></div>
+<div class="hero-video"><video id="clip" controls playsinline muted preload="auto" width="1080" height="1920" poster="/img/elmwood-poster.jpg"><source src="/elmwood-clip.mp4?v=2" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video><button type="button" class="vposter" id="vposter" aria-label="Play the Elmwood clip with sound"><img src="/img/elmwood-poster.jpg" width="720" height="1280" alt="Shaheen Arif in front of Elmwood School, Hopkinton"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span><span class="vhint">Play with sound</span></button></div>
 </div></section>
 
 <section class="band" aria-labelledby="opt-h"><div class="wrap">
@@ -209,6 +216,18 @@ ${contact ? `<p>Contact: ${contact}</p>` : ''}
 <p class="small">© 2026 Shaheen Arif · Hopkinton, Massachusetts</p>
 </div></footer>
 <script>
+(function(){
+var v=document.getElementById('clip'),ov=document.getElementById('vposter');
+if(v&&ov){
+  var show=function(){if(!v.seeking)ov.hidden=false;};
+  v.addEventListener('play',function(){ov.hidden=true;});
+  v.addEventListener('pause',show);
+  v.addEventListener('ended',function(){v.currentTime=0;ov.hidden=false;});
+  ov.addEventListener('click',function(){v.muted=false;if(v.ended)v.currentTime=0;v.play().catch(function(){ov.hidden=false;});});
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){ov.hidden=false;});}
+}
+})();
 (function(){
 var url=location.origin+'/',st=document.getElementById('share-status');
 var ns=document.getElementById('native-share');
