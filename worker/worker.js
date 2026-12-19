@@ -85,7 +85,7 @@ body.home .topbar{display:flex;align-items:center;justify-content:space-between;
 body.home .brand{font-family:var(--head);font-size:1.25rem}
 body.home .topnote{color:#d6e1ee;font-size:14px}
 .hero{background:var(--hero-bg);color:var(--hero-ink);padding:48px 0 56px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,500px);gap:48px;align-items:center}
 .hero h1{font-family:var(--head);color:var(--hero-ink);font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;margin:.15em 0 .45em;letter-spacing:-.01em}
 .hero .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;color:var(--eyebrow);margin:0}
 .hero .lead{font-size:1.2rem}
@@ -96,7 +96,7 @@ body.home .topnote{color:#d6e1ee;font-size:14px}
 .hero .share a,.hero .share button{background:var(--chip-bg);color:var(--hero-ink);border-color:var(--chip-line)}
 .hero .share a:hover,.hero .share button:hover{border-color:var(--hero-ink)}
 .hero-photo{margin:0}.hero-photo figcaption{color:var(--hero-muted);font-size:13px;text-align:center;margin-top:8px}
-.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .band{background:var(--band);padding:44px 0;border-bottom:1px solid var(--line)}
 .band h2,.two h2{font-family:var(--head);font-size:1.6rem;color:var(--brand)}
 .band .opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
@@ -111,7 +111,7 @@ body.home .topnote{color:#d6e1ee;font-size:14px}
 .about-card h2{margin:12px 0 6px}
 body.home footer .wrap{max-width:1120px}
 @media(max-width:900px){.band .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.about-card{position:static}}
-@media(max-width:760px){.hero{padding:28px 0 36px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-photo{max-width:360px;margin:0 auto;width:100%}body.home .topnote{display:none}}
+@media(max-width:760px){.hero{padding:28px 0 36px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-photo{max-width:560px;margin:0 auto;width:100%}body.home .topnote{display:none}}
 @media(max-width:420px){.band .opts{grid-template-columns:1fr}}
 `;
 
@@ -164,7 +164,7 @@ function page() {
 </div>
 <p class="help share-status" id="share-status" role="status" aria-live="polite">Sharing helps more Hopkinton residents have their say.</p>
 </div>
-<figure class="hero-photo"><img src="/img/elmwood-poster.jpg" width="720" height="1280" alt="AI illustration: Shaheen Arif in front of a school building labeled Elmwood School"><figcaption>AI illustration — not a photo of the actual building</figcaption></figure>
+<figure class="hero-photo"><img src="/img/elmwood-school.jpg" width="1200" height="900" alt="AI illustration of a brick school building with an Elmwood School sign"><figcaption>AI illustration — not a photo of the actual building</figcaption></figure>
 </div></section>
 
 <section class="band" aria-labelledby="opt-h"><div class="wrap">
