@@ -62,15 +62,15 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <h2>Building things</h2>
 <p>Shaheen is the editor of Boston Daily, a digital local newspaper, and founded GetServices.ai to help small businesses put AI to practical use. [CONFIRM which ventures to name publicly]</p>
 <h2>Serving Hopkinton</h2>
-<p>In November 2026, Shaheen applied to serve on Hopkinton\u2019s Appropriation Committee, Capital Improvement Committee and Elmwood Reuse Committee. Appointments are made by the Select Board. [CONFIRM status; update only upon appointment]</p>
+<p>On December 15, 2026, the Hopkinton Select Board appointed Shaheen to the Elmwood Reuse Committee, for the life of the project. He had applied in November 2026, together with applications to the Appropriation Committee and the Capital Improvement Committee.</p>
 <figure class="portrait"><img src="assets/shaheen-mass-dems.jpg" width="1196" height="897" alt="Shaheen Arif with the Chair of the Massachusetts Democratic Party at a Mass Dems event" loading="lazy"><figcaption>Shaheen with [CONFIRM full name], Chair of the Massachusetts Democratic Party. [CONFIRM written permission to publish before launch]</figcaption></figure>
 <h2>At a glance</h2>
 <h3>Public service</h3>
-<ul class="list"><li>Union Council Chairman, Gujrat district, Punjab (2015\u20132019) [CONFIRM]</li><li>District Council member (2015\u20132018) [CONFIRM]</li><li>Information Secretary, Local Councils Association of the Punjab (2018\u20132020) [CONFIRM]</li><li>Hopkinton committee applicant (2026) [CONFIRM]</li></ul>
+<ul class="list"><li>Union Council Chairman, Gujrat district, Punjab (2015\u20132019) [CONFIRM]</li><li>District Council member (2015\u20132018) [CONFIRM]</li><li>Information Secretary, Local Councils Association of the Punjab (2018\u20132020) [CONFIRM]</li><li>Member, Elmwood Reuse Committee, Town of Hopkinton (appointed December 2026)</li></ul>
 <h3>Professional</h3>
 <ul class="list"><li>AI implementer, health care technology [CONFIRM employer naming]</li><li>Dell Technologies, Senior Principal Software Engineer [CONFIRM]</li><li>Academy Mortgage Corporation, ServiceNow Developer/Administrator [CONFIRM]</li><li>TechWise Digital, Project Manager [CONFIRM]</li><li>PMP and ServiceNow certifications [CONFIRM]</li></ul>
 <h3>Community</h3>
-<ul class="list"><li>Editor, Boston Daily [CONFIRM]</li><li>Founder, GetServices.ai [CONFIRM]</li><li>[CONFIRM: local groups, faith or school involvement, coaching, charities]</li></ul>
+<ul class="list"><li>Editor, Boston Daily [CONFIRM]</li><li>Founder, GetServices.ai [CONFIRM]</li><li>Member, <a href="https://daughterdadsunite.org/" target="_blank" rel="noopener noreferrer">Daughter-Dads Unite</a> (Chief Coordinator of Campaigns)</li><li>[CONFIRM: local groups, faith or school involvement, coaching, charities]</li></ul>
 <h2>Why I serve</h2>
 <p>[CONFIRM: Shaheen to write this paragraph]</p>''')
 page('issues','Issues','Issues Shaheen is following in Hopkinton, Holliston, Sherborn and Millis, and where the state comes in.','''<h1>Issues</h1><p>One issue from each town in the 8th Middlesex district, and the part the state plays in it. Shaheen is listening and learning; facts link to their sources.</p>
