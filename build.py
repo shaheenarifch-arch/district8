@@ -70,7 +70,7 @@ page('about','About Shaheen','Shaheen Arif\u2019s story: public service in Punja
 <h3>Professional</h3>
 <ul class="list"><li>AI implementer, health care technology [CONFIRM employer naming]</li><li>Dell Technologies, Senior Principal Software Engineer [CONFIRM]</li><li>Academy Mortgage Corporation, ServiceNow Developer/Administrator [CONFIRM]</li><li>TechWise Digital, Project Manager [CONFIRM]</li><li>PMP and ServiceNow certifications [CONFIRM]</li></ul>
 <h3>Community</h3>
-<ul class="list"><li>Editor, Boston Daily [CONFIRM]</li><li>Founder, GetServices.ai [CONFIRM]</li><li>[CONFIRM: local groups, faith or school involvement, coaching, charities]</li></ul>
+<ul class="list"><li>Editor, Boston Daily [CONFIRM]</li><li>Founder, GetServices.ai [CONFIRM]</li><li>Member, <a href="https://daughterdadsunite.org/" target="_blank" rel="noopener noreferrer">Daughter-Dads Unite</a> (Chief Coordinator of Campaigns)</li><li>[CONFIRM: local groups, faith or school involvement, coaching, charities]</li></ul>
 <h2>Why I serve</h2>
 <p>[CONFIRM: Shaheen to write this paragraph]</p>''')
 page('issues','Issues','Issues Shaheen is following in Hopkinton, Holliston, Sherborn and Millis, and where the state comes in.','''<h1>Issues</h1><p>One issue from each town in the 8th Middlesex district, and the part the state plays in it. Shaheen is listening and learning; facts link to their sources.</p>
