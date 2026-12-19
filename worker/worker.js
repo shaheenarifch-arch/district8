@@ -49,7 +49,8 @@ a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,t
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 main .wrap>section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
 h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:.2em 0 .4em;color:var(--brand)}h2{color:var(--brand);margin-top:0;font-size:1.35rem}
-video{width:100%;border-radius:12px;background:#000;display:block;margin:10px 0}
+video{display:block;height:78vh;max-height:760px;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#000;margin:10px auto}
+@media(max-width:560px){video{width:100%;height:auto;max-height:none}}
 .tags{color:var(--muted)}.sig{font-weight:600}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .share a,.share button,.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
@@ -105,7 +106,7 @@ function page() {
 <h1 id="h1">Elmwood: What Would You Like to See?</h1>
 <p>As a member of Hopkinton's Elmwood Reuse Committee, I want to hear from you first.</p>
 <p><strong>Senior living? Income-restricted housing? Municipal reuse? Sale or lease?</strong></p>
-<video controls playsinline preload="metadata"><source src="/elmwood-clip.mp4?v=2" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video>
+<video controls playsinline preload="metadata" width="1080" height="1920" poster="/img/elmwood-poster.jpg"><source src="/elmwood-clip.mp4?v=2" type="video/mp4">Your browser can't play this video. <a href="/elmwood-clip.mp4">Download the clip</a>.</video>
 <p>This short clip shows the process I believe in: ask residents, gather the facts, weigh every option in the open, reach a shared plan — then build it right, with every detail addressed.</p>
 <p>No decision has been made. Your feedback is part of how we get there. What would you like to see for Elmwood?</p>
 <p class="sig">— Shaheen Arif</p>
