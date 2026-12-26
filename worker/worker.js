@@ -193,7 +193,7 @@ function page() {
 <aside class="card about-card" aria-labelledby="about-h">
 <img src="/img/shaheen-headshot.jpg" width="480" height="480" alt="Shaheen Arif, smiling, in a navy blazer">
 <h2 id="about-h">About Shaheen</h2>
-<p>I'm a Hopkinton resident and work for Mass General Brigham, supporting mission-critical applications that help deliver better patient care day to day — and helping the organization transform with AI.</p>
+<p>I'm a Hopkinton resident who works in health care technology, helping hospitals put AI to work for better patient care.</p>
 </aside>
 </div>
 </main>
